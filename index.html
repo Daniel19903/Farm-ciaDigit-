@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8"> <!-- Define a codificação de caracteres para português -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Torna a página responsiva -->
+  <title>Farmácia Digi+</title> <!-- Título da aba do navegador -->
+  <link rel="stylesheet" href="style.css"> <!-- Conecta o arquivo de estilos CSS -->
+</head>
+<body>
+
+  <!-- Cabeçalho com logo, busca e ícones -->
+  <header class="topo">
+    <div class="header-container">
+      <!-- Logo com ícone de coração -->
+      <div class="logo">
+        <img src="https://img.icons8.com/ios-filled/40/ffffff/like--v1.png" alt="Ícone coração"> <!-- Ícone de coração -->
+        <span>FarmáciaDigit+</span> <!-- Nome da farmácia -->
+      </div>
+
+      <!-- Campo de busca -->
+      <div class="busca">
+        <input type="text" placeholder="Pesquisar em Digit+"> <!-- Campo de busca -->
+        <img src="https://img.icons8.com/ios-filled/24/ffffff/search--v1.png" alt="Buscar"> <!-- Ícone de lupa -->
+      </div>
+
+      <!-- Ícones de perfil e carrinho -->
+      <div class="icones">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/user.png" alt="Perfil"> <!-- Ícone de usuário -->
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/shopping-cart.png" alt="Carrinho"> <!-- Ícone de carrinho -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner promocional -->
+  <section class="banner">
+    <h2>A Qualidoc faz diferente porque tem você como prioridade.</h2> <!-- Título do banner -->
+    <p>Consulte nossos médicos e economize.</p> <!-- Subtítulo do banner -->
+  </section>
+
+  <!-- Seção Quem Somos -->
+  <section class="quem-somos">
+    <h2>Quem somos</h2>
+    <p>A Farmácia Digi+ é uma empresa que faz parte do grupo da Facilita Farma e busca facilitar o acesso à saúde por meio de tecnologia e inovação...</p>
+  </section>
+
+  <!-- Comparador de produtos -->
+  <section class="comparador">
+    <h2>Compare Produtos</h2>
+    <div class="autocomplete-container">
+      <input type="text" id="busca-produto" placeholder="Digite o nome do produto..."> <!-- Campo de busca com sugestões -->
+      <div id="sugestoes" class="sugestoes"></div> <!-- Área onde aparecem as sugestões -->
+    </div>
+
+    <div class="selecionados">
+      <div id="produtoA" class="produto-card"></div> <!-- Card do primeiro produto -->
+      <div id="produtoB" class="produto-card"></div> <!-- Card do segundo produto -->
+    </div>
+  </section>
+
+  <!-- Leitor de código de barras -->
+  <section class="leitor">
+    <h2>Leitor de código de barras</h2>
+    <p>O leitor de código de barras é uma vantagem exclusiva do app...</p>
+    <button onclick="ativarLeitor()">Escanear</button> <!-- Botão que ativa função JS -->
+  </section>
+
+  <!-- Rodapé com links, e-mail, ícones sociais e QR Code -->
+  <footer>
+    <div class="footer-container">
+      <!-- Links institucionais -->
+      <div class="footer-links">
+        <a href="#">Institucional</a>
+        <a href="#">Vitrine Virtual</a>
+        <a href="#">Descontos</a>
+        <a href="#">Redes Sociais</a>
+      </div>
+
+      <!-- Campo de e-mail para newsletter -->
+      <div class="footer-email">
+        <input type="email" placeholder="Digite seu e-mail para receber">
+      </div>
+
+      <!-- Ícones sociais -->
+      <div class="footer-social">
+        <!-- Cada ícone leva para a rede correspondente -->
+        <a href="https://www.facebook.com" target="_blank"><img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook"></a>
+        <a href="https://www.instagram.com" target="_blank"><img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram"></a>
+        <a href="https://www.youtube.com" target="_blank"><img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube"></a>
+        <a href="https://www.tiktok.com" target="_blank"><img src="https://img.icons8.com/ios-filled/30/ffffff/tiktok.png" alt="TikTok"></a>
+        <a href="https://www.whatsapp.com" target="_blank"><img src="https://img.icons8.com/ios-filled/30/ffffff/whatsapp.png" alt="WhatsApp"></a>
+        <a href="https://twitter.com" target="_blank"><img src="https://img.icons8.com/ios-filled/30/ffffff/twitterx.png" alt="Twitter X"></a>
+        <a href="https://www.linkedin.com" target="_blank"><img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn"></a>
+      </div>
+
+      <!-- QR Code para baixar o app -->
+      <div class="footer-qr">
+        <h3>Baixe nosso app</h3>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://farmaciadigiplus.com.br/app&size=120x120" alt="QR Code do app Digi+">
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leitor de QR Code com câmera -->
+  <section class="qr-reader">
+    <video id="preview" style="width:100%; height:auto;"></video> <!-- Área de vídeo da câmera -->
+  </section>
+
+  <!-- Script do leitor de QR Code -->
+  <script src="https://rawgit.com/schmich/instascan-builds/master/instascan.min.js"></script>
+  <script>
+    // Inicializa o scanner de QR Code
+    let scanner = new Instascan.Scanner({ video: document.getElementById('preview') });
+
+    // Quando um QR Code for detectado, exibe o conteúdo
+    scanner.addListener('scan', function (content) {
+      alert('QR Code detectado: ' + content);
+    });
+
+    // Verifica se há câmeras disponíveis
+    Instascan.Camera.getCameras().then(function (cameras) {
+      if (cameras.length > 0) {
+        scanner.start(cameras[0]); // Usa a primeira câmera disponível
+      } else {
+        console.error('Nenhuma câmera encontrada.');
+      }
+    }).catch(function (e) {
+      console.error(e); // Exibe erro no console
+    });
+
+    // Função do botão de escanear código de barras
+    function ativarLeitor() {
+      alert("Leitor de código de barras ativado!");
+    }
+  </script>
+
+  <!-- Script adicional do projeto -->
+  <script src="script.js"></script>
+</body>
+</html>
